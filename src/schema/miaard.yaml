@@ -1,0 +1,43 @@
+id: miaard
+name: miaard
+description: A standardised and interoperable metadata schema and format for reporting radiocarbon dates, called "Minimum Information about a Radiocarbon Date" (MIAARD).
+source: https://github.com/MIxS-MInAS/minimum-information-about-a-radiocarbon-date
+imports:
+  - linkml:types
+prefixes:
+  linkml: https://w3id.org/linkml/
+default_range: string
+default_prefix: c14
+version: v0.0.1
+
+classes:
+  RadiocarbonDate:
+    description: A radiocarbon date measurement with associated metadata.
+    slots:
+      - lab_id
+      - conventional_age
+
+slots:
+  lab_id:
+    title: Laboratory Identifier of Date Measurement
+    examples:
+      - value: "A 0034"
+      - value: "AA 12345"
+      - value: "Beta 987654"
+      - value: "CN-XX 1234"
+    description: The unique identifier assigned to the radiocarbon date by the laboratory that performed the measurement including the lab specific suffix.
+    slot_uri: MIAARD:000001
+    multivalued: false
+    range: string
+    pattern: "^[A-Za-z-]+ [0-9]+$"
+    required: true
+  conventional_age:
+    title: Conventional Radiocarbon Age
+    examples:
+      - value: "4500"
+      - value: "12345"
+    description: The conventional radiocarbon age in years BP (Before Present, where Present is defined as AD 1950) as calculated by the laboratory.
+    slot_uri: MIAARD:000002
+    multivalued: false
+    range: integer
+    required: true

@@ -1,0 +1,5 @@
+name: miaard-linkml
+channels:
+  - conda-forge
+dependencies:
+  - conda-forge::linkml==1.9.5
